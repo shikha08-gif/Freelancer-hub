@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Freelancer dashboard | FreelanceHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css', v='20261130-premium-2') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='premium.css', v='20261130-premium-3') }}">
+</head>
+<body class="freelancer-dashboard-page">
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <a class="logo text-decoration-none" href="{{ url_for('dashboard') }}">
+            <i class="bi bi-briefcase-fill"></i> FreelanceHub
+        </a>
+        <div class="profile-mini">
+            {% if profile and profile.profile_image %}
+                <img class="profile-avatar profile-avatar-image"
+                     src="{{ url_for('static', filename='upload/profiles/' ~ profile.profile_image) }}"
+                     alt="">
+            {% else %}
+                <div class="profile-avatar">{{ user_name[0]|upper }}</div>
+            {% endif %}
+            <div class="profile-mini-copy">
+                <h6>{{ user_name }}</h6>
+                <small>Freelancer</small>
+            </div>
+        </div>
+        <nav class="sidebar-menu" aria-label="Main navigation">
+            <a href="{{ url_for('dashboard') }}" class="active"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="{{ url_for('find_projects') }}"><i class="bi bi-search"></i> Find projects</a>
+            <a href="{{ url_for('my_proposals') }}"><i class="bi bi-send"></i> My proposals</a>
+            <a href="{{ url_for('my_projects') }}"><i class="bi bi-kanban"></i> My projects</a>
+            <a href="{{ url_for('profile') }}"><i class="bi bi-person"></i> My profile</a>
+            <a href="{{ url_for('notifications') }}"><i class="bi bi-bell"></i> Notifications</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="logout"><i class="bi bi-box-arrow-right"></i> Log out</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <small>Your freelance work, all in one place.</small>
+            </div>
+            <div class="topbar-right">
+                <a class="icon-button" href="{{ url_for('notifications') }}" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                </a>
+                <a class="user-menu text-decoration-none" href="{{ url_for('profile') }}">
+                    <span class="top-avatar">{{ user_name[0]|upper }}</span>
+                    <span>{{ user_name }}</span>
+                </a>
+            </div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="welcome-section">
+            <div class="welcome-text">
+                <span class="welcome-label">YOUR FREELANCE WORKSPACE</span>
+                <h2>Good to see you, {{ user_name }}.</h2>
+                <p>Explore new opportunities and keep your projects moving forward.</p>
+                <a class="primary-btn" href="{{ url_for('projects') }}">
+                    <i class="bi bi-search"></i> Browse open projects
+                </a>
+            </div>
+            <div class="welcome-decoration" aria-hidden="true"><i class="bi bi-stars"></i></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Your activity">
+            <article class="stat-card">
+                <div class="stat-icon blue"><i class="bi bi-send"></i></div>
+                <div><span>Proposals sent</span><h2>{{ proposal_count }}</h2></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon green"><i class="bi bi-briefcase"></i></div>
+                <div><span>Active projects</span><h2>{{ active_projects }}</h2></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon purple"><i class="bi bi-star"></i></div>
+                <div>
+                    <span>Client rating</span>
+                    <h2>{{ average_rating if average_rating is not none else '—' }}</h2>
+                    <small>{{ review_count }} review{% if review_count != 1 %}s{% endif %}</small>
+                    <a class="stat-reviews-link"
+                       href="{{ url_for('freelancer_reviews', user_id=session['user_id']) }}">
+                        View reviews <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+        </section>
+
+        <section class="projects-section">
+            <div class="section-heading">
+                <div><h2>Recently posted projects</h2><p>Fresh opportunities from clients on FreelanceHub.</p></div>
+                <a href="{{ url_for('projects') }}">Explore all <i class="bi bi-arrow-right"></i></a>
+            </div>
+            {% if projects %}
+                <div class="project-grid">
+                    {% for project in projects %}
+                        <article class="project-card">
+                            <div class="project-top">
+                                <span class="company-logo"><i class="bi bi-code-slash"></i></span>
+                                <span class="project-category">{{ project.category }}</span>
+                            </div>
+                            <h3>{{ project.title }}</h3>
+                            <p>{{ project.description|truncate(150) }}</p>
+                            <div class="skills">
+                                {% for skill in project.skills.split(',')[:4] %}
+                                    <span>{{ skill.strip() }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="project-bottom">
+                                <div><small>Client budget</small><strong>₹{{ "{:,.0f}".format(project.budget) }}</strong></div>
+                                <a class="apply-btn" href="{{ url_for('project_details', project_id=project.id) }}">View project</a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="dashboard-empty">
+                    <i class="bi bi-folder2-open"></i>
+                    <h3>No open projects yet</h3>
+                    <p>Check back soon—new opportunities will show up here.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</div>
+</body>
+</html>

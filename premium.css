@@ -1,0 +1,1279 @@
+:root {
+    color-scheme: light;
+    --hub-ink: #1e293b;
+    --hub-muted: #64748b;
+    --hub-primary: #2563eb;
+    --hub-primary-dark: #1d4ed8;
+    --hub-border: #e2e8f0;
+    --hub-surface: #ffffff;
+    --hub-canvas: #f8fafc;
+    --premium-navy: #111827;
+    --premium-deep: #0b1120;
+    --premium-purple: #7c3aed;
+    --premium-soft-purple: #f3edff;
+    --premium-shadow: 0 16px 40px rgba(15, 23, 42, .07);
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--hub-canvas);
+}
+
+body {
+    min-width: 0;
+    color: var(--hub-ink);
+    background: var(--hub-canvas);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body:not(.landing-page) {
+    color-scheme: light;
+    color: var(--hub-ink);
+    background: var(--hub-canvas);
+}
+
+img {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--hub-ink);
+    font-weight: 750;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+
+p {
+    color: var(--hub-muted);
+}
+
+a,
+button,
+input,
+select,
+textarea {
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease,
+        box-shadow .18s ease, transform .18s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .38);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: #fff;
+    background: var(--hub-primary);
+}
+
+/* Shared application surfaces */
+body:not(.landing-page) .card,
+body:not(.landing-page) .profile-card,
+body:not(.landing-page) .project-card,
+body:not(.landing-page) .details-card,
+body:not(.landing-page) .proposal-card,
+body:not(.landing-page) .proposal-form-card,
+body:not(.landing-page) .project-form-card,
+body:not(.landing-page) .posted-project-card,
+body:not(.landing-page) .my-project-card,
+body:not(.landing-page) .proposal-item,
+body:not(.landing-page) .client-project-card,
+body:not(.landing-page) .client-stat-card,
+body:not(.landing-page) .client-empty-state,
+body:not(.landing-page) .simple-auth-card,
+body:not(.landing-page) .profile-form-card,
+body:not(.landing-page) .empty-proposals,
+body:not(.landing-page) .empty-my-projects,
+body:not(.landing-page) .no-projects {
+    color: var(--hub-ink) !important;
+    background: #fff !important;
+    border: 1px solid var(--hub-border);
+    border-radius: 18px;
+    box-shadow: var(--premium-shadow) !important;
+}
+
+body:not(.landing-page) .card:hover,
+body:not(.landing-page) .profile-card:hover,
+body:not(.landing-page) .project-card:hover,
+body:not(.landing-page) .details-card:hover,
+body:not(.landing-page) .proposal-card:hover,
+body:not(.landing-page) .proposal-form-card:hover,
+body:not(.landing-page) .project-form-card:hover,
+body:not(.landing-page) .posted-project-card:hover,
+body:not(.landing-page) .my-project-card:hover,
+body:not(.landing-page) .proposal-item:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 20px 46px rgba(15, 23, 42, .11) !important;
+    transform: translateY(-2px);
+}
+
+body:not(.landing-page) h1,
+body:not(.landing-page) h2,
+body:not(.landing-page) h3,
+body:not(.landing-page) h4,
+body:not(.landing-page) h5,
+body:not(.landing-page) h6,
+body:not(.landing-page) label,
+body:not(.landing-page) .form-label {
+    color: var(--hub-ink);
+}
+
+body:not(.landing-page) p,
+body:not(.landing-page) .text-secondary,
+body:not(.landing-page) .text-muted {
+    color: var(--hub-muted) !important;
+}
+
+/* Navigation */
+body.landing-page .navbar-custom {
+    position: relative;
+    z-index: 3;
+    padding-block: 17px;
+    background: rgba(11, 17, 32, .96) !important;
+    border-bottom: 1px solid rgba(148, 163, 184, .17);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+    backdrop-filter: blur(14px);
+}
+
+body.landing-page .logo {
+    color: #f8fafc;
+    font-size: 1.35rem;
+    letter-spacing: -.04em;
+}
+
+body.landing-page .logo span,
+body.landing-page .logo i {
+    color: #a78bfa;
+}
+
+body.landing-page .nav-buttons {
+    gap: 8px;
+}
+
+body.landing-page .btn-login {
+    border-radius: 10px;
+    color: #dbeafe;
+}
+
+body.landing-page .btn-login:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+}
+
+body.projects-page .navbar.bg-white,
+body.post-project-page .navbar.bg-white,
+body.client-dashboard-page .client-navbar {
+    color: #f8fafc;
+    background: var(--premium-navy) !important;
+    border-bottom: 1px solid rgba(148, 163, 184, .18);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .12);
+}
+
+body.projects-page .navbar .navbar-brand,
+body.projects-page .navbar span,
+body.post-project-page .navbar .navbar-brand,
+body.client-dashboard-page .client-navbar .navbar-brand {
+    color: #f8fafc !important;
+}
+
+body.client-dashboard-page .client-navbar {
+    padding-block: 15px;
+}
+
+body.client-dashboard-page .client-navbar .btn-outline-light {
+    color: #e2e8f0 !important;
+    border-color: #475569;
+}
+
+body.client-dashboard-page .client-navbar .btn-outline-light:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, .1);
+    border-color: #94a3b8;
+}
+
+body.client-dashboard-page .client-navbar .btn-light {
+    color: #1e293b;
+    background: #fff;
+    border-color: #fff;
+}
+
+body.client-dashboard-page .client-navbar .btn-light:hover {
+    background: #ede9fe;
+    border-color: #ede9fe;
+}
+
+body.projects-page .navbar .btn-outline-primary,
+body.post-project-page .navbar .btn-outline-primary {
+    color: #dbeafe;
+    border-color: #64748b;
+}
+
+body.projects-page .navbar .btn-outline-primary:hover,
+body.post-project-page .navbar .btn-outline-primary:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+    border-color: #94a3b8;
+}
+
+/* Premium homepage: retain the existing relevant Unsplash hero image. */
+body.landing-page {
+    color-scheme: dark;
+    color: #f8fafc;
+    background: var(--premium-deep);
+}
+
+body.landing-page .hero-section {
+    position: relative;
+    padding-block: clamp(68px, 8vw, 112px);
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 9% 0%, rgba(37, 99, 235, .22), transparent 34rem),
+        linear-gradient(125deg, #0b1120 0%, #111827 58%, #172554 100%);
+}
+
+body.landing-page .hero-title {
+    max-width: 640px;
+    color: #f8fafc;
+    font-size: clamp(2.65rem, 5.4vw, 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -.06em;
+}
+
+body.landing-page .hero-title span {
+    color: #a78bfa;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+body.landing-page .hero-description {
+    color: #cbd5e1;
+    max-width: 540px;
+    font-size: 1.08rem;
+}
+
+body.landing-page .hero-badge {
+    color: #ddd6fe;
+    background: rgba(124, 58, 237, .15);
+    border: 1px solid rgba(196, 181, 253, .25);
+}
+
+body.landing-page .hero-image-wrapper {
+    padding: 18px;
+}
+
+body.landing-page .hero-image {
+    height: clamp(330px, 38vw, 480px);
+    object-fit: cover;
+    border: 1px solid rgba(226, 232, 240, .24);
+    border-radius: 24px;
+    box-shadow: 0 28px 72px rgba(0, 0, 0, .38);
+}
+
+body.landing-page .floating-card {
+    color: #f8fafc;
+    background: rgba(17, 24, 39, .94);
+    border: 1px solid rgba(226, 232, 240, .16);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, .35);
+    backdrop-filter: blur(12px);
+}
+
+body.landing-page .floating-card small {
+    color: #cbd5e1;
+}
+
+body.landing-page .stats-section {
+    padding-block: 30px;
+    color: #f8fafc;
+    background: #111827;
+    border-block: 1px solid #293548;
+}
+
+body.landing-page .stats-section h2 {
+    color: #fff;
+}
+
+body.landing-page .stats-section p {
+    color: #cbd5e1;
+}
+
+body.landing-page .how-section {
+    padding-block: clamp(68px, 8vw, 100px);
+    color: var(--hub-ink);
+    background: #f8fafc;
+}
+
+body.landing-page .section-title h2 {
+    color: var(--hub-ink);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+}
+
+body.landing-page .section-title > span {
+    color: var(--hub-primary);
+    letter-spacing: .14em;
+}
+
+body.landing-page .section-title p {
+    color: var(--hub-muted);
+}
+
+body.landing-page .step-card {
+    padding: clamp(24px, 3vw, 34px);
+    color: var(--hub-ink);
+    background: #fff;
+    border: 1px solid var(--hub-border);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .05);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+body.landing-page .step-card:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 18px 38px rgba(15, 23, 42, .1);
+    transform: translateY(-4px);
+}
+
+body.landing-page .step-card > i {
+    color: var(--premium-purple);
+}
+
+body.landing-page .step-card h3 {
+    color: var(--hub-ink);
+}
+
+body.landing-page .step-card p {
+    color: var(--hub-muted);
+}
+
+body.landing-page .step-number {
+    color: #e2e8f0;
+}
+
+body.landing-page .cta-section {
+    max-width: none;
+    margin: 0;
+    padding: clamp(56px, 7vw, 82px) 20px;
+    color: #f8fafc;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(124, 58, 237, .22), transparent 34rem),
+        #111827;
+    border: 0;
+    border-block: 1px solid #293548;
+}
+
+body.landing-page .cta-section h2 {
+    color: #fff;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+body.landing-page .cta-section p {
+    color: #cbd5e1;
+}
+
+body.landing-page .btn-white {
+    color: #fff;
+    background: var(--hub-primary);
+    border-radius: 10px;
+}
+
+body.landing-page .btn-white:hover {
+    color: #fff;
+    background: var(--hub-primary-dark);
+    transform: translateY(-2px);
+}
+
+body.landing-page footer {
+    padding-block: 30px;
+    color: #e2e8f0;
+    background: #0b1120;
+    border-top: 1px solid #293548;
+}
+
+body.landing-page footer .logo {
+    color: #f8fafc;
+}
+
+body.landing-page footer .logo span,
+body.landing-page footer .logo i {
+    color: #a78bfa;
+}
+
+body.landing-page footer p {
+    color: #94a3b8;
+}
+
+/* Authentication and password recovery */
+.auth-body,
+.reset-page {
+    min-height: 100vh;
+    color-scheme: light;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(124, 58, 237, .1), transparent 36rem),
+        #f8fafc;
+}
+
+.auth-container {
+    width: min(100%, 1500px);
+    min-height: 100vh;
+    margin-inline: auto;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, .12);
+}
+
+.auth-image {
+    width: 46%;
+    min-height: 100vh;
+    filter: none;
+    background-position: center;
+}
+
+.auth-overlay {
+    min-height: 100vh;
+    padding: clamp(28px, 5vw, 68px);
+    background: linear-gradient(145deg, rgba(11, 17, 32, .58), rgba(17, 24, 39, .84));
+}
+
+.auth-logo,
+.auth-logo span,
+.auth-logo i {
+    color: #fff;
+}
+
+.auth-logo span,
+.auth-logo i {
+    color: #c4b5fd;
+}
+
+.auth-overlay h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    letter-spacing: -.05em;
+}
+
+.auth-overlay p {
+    color: #e2e8f0;
+}
+
+.auth-form-section {
+    width: 54%;
+    padding: clamp(24px, 5vw, 72px);
+    background: #fff;
+}
+
+.auth-form {
+    max-width: 470px;
+}
+
+.auth-form h2,
+.simple-auth-card h2 {
+    color: var(--hub-ink);
+    letter-spacing: -.045em;
+}
+
+.form-label-top,
+.auth-form a,
+.auth-switch a,
+.password-label a,
+.back-login {
+    color: var(--hub-primary);
+}
+
+.form-subtitle,
+.auth-switch,
+.simple-auth-card > p {
+    color: var(--hub-muted);
+}
+
+.simple-auth {
+    padding: clamp(24px, 5vw, 56px) 20px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, .09), transparent 30rem),
+        #f8fafc;
+}
+
+.simple-auth-card {
+    margin-top: 36px;
+    padding: clamp(26px, 5vw, 42px);
+}
+
+.reset-page .card {
+    color: var(--hub-ink) !important;
+    background: #fff !important;
+}
+
+/* Forms and controls */
+body:not(.landing-page) .form-control,
+body:not(.landing-page) .form-select,
+body:not(.landing-page) .input-wrapper,
+body:not(.landing-page) textarea,
+body:not(.landing-page) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    color: var(--hub-ink);
+    background-color: #fff;
+    border-color: #cbd5e1;
+}
+
+body:not(.landing-page) .input-wrapper {
+    min-height: 48px;
+    border-radius: 11px;
+}
+
+body:not(.landing-page) .input-wrapper input {
+    min-width: 0;
+    color: var(--hub-ink);
+    background: transparent;
+}
+
+body:not(.landing-page) .form-control,
+body:not(.landing-page) .form-select {
+    min-height: 46px;
+    border-radius: 11px;
+}
+
+body:not(.landing-page) textarea.form-control {
+    min-height: 140px;
+}
+
+body:not(.landing-page) .form-control::placeholder,
+body:not(.landing-page) input::placeholder,
+body:not(.landing-page) textarea::placeholder {
+    color: #94a3b8;
+}
+
+body:not(.landing-page) .form-control:focus,
+body:not(.landing-page) .form-select:focus,
+body:not(.landing-page) .input-wrapper:focus-within {
+    color: var(--hub-ink);
+    background-color: #fff;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+}
+
+body:not(.landing-page) .input-wrapper:focus-within input {
+    background: transparent;
+}
+
+body:not(.landing-page) .input-group-text {
+    color: #475569;
+    background: #f1f5f9;
+    border-color: var(--hub-border);
+}
+
+body:not(.landing-page) input[type="file"]::file-selector-button {
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 0;
+    border-right: 1px solid var(--hub-border);
+}
+
+body:not(.landing-page) input[type="file"]::file-selector-button:hover {
+    background: #dbeafe;
+}
+
+/* Buttons, links, tags, and feedback */
+body:not(.landing-page) .btn,
+.landing-page .btn-primary-custom,
+.landing-page .btn-primary-large,
+.landing-page .btn-outline-large,
+.landing-page .btn-white {
+    min-height: 42px;
+    border-radius: 10px;
+    font-weight: 650;
+}
+
+body:not(.landing-page) .btn-primary,
+body:not(.landing-page) .auth-button,
+body:not(.landing-page) .submit-proposal-btn,
+body:not(.landing-page) .profile-save-btn,
+body:not(.landing-page) .proposal-btn,
+body:not(.landing-page) .view-project-btn,
+body:not(.landing-page) .view-proposal-btn,
+body:not(.landing-page) .browse-projects-btn,
+body:not(.landing-page) .btn-primary-custom,
+body:not(.landing-page) .btn-primary-large {
+    color: #fff;
+    background: var(--hub-primary);
+    border-color: var(--hub-primary);
+}
+
+body:not(.landing-page) .btn-primary:hover,
+body:not(.landing-page) .auth-button:hover,
+body:not(.landing-page) .submit-proposal-btn:hover,
+body:not(.landing-page) .profile-save-btn:hover,
+body:not(.landing-page) .proposal-btn:hover,
+body:not(.landing-page) .view-project-btn:hover,
+body:not(.landing-page) .view-proposal-btn:hover,
+body:not(.landing-page) .browse-projects-btn:hover,
+body:not(.landing-page) .btn-primary-custom:hover,
+body:not(.landing-page) .btn-primary-large:hover {
+    color: #fff;
+    background: var(--hub-primary-dark);
+    border-color: var(--hub-primary-dark);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .2);
+    transform: translateY(-1px);
+}
+
+body:not(.landing-page) .btn-outline-primary {
+    color: var(--hub-primary);
+    border-color: #93c5fd;
+}
+
+body:not(.landing-page) .btn-outline-primary:hover {
+    color: #fff;
+    background: var(--hub-primary);
+    border-color: var(--hub-primary);
+}
+
+body:not(.landing-page) a:not(.btn):not(.navbar-brand):not(.proposal-btn):not(.view-project-btn):not(.view-proposal-btn):not(.browse-projects-btn),
+body:not(.landing-page) .back-link {
+    color: var(--hub-primary);
+}
+
+body:not(.landing-page) a:not(.btn):not(.navbar-brand):not(.proposal-btn):not(.view-project-btn):not(.view-proposal-btn):not(.browse-projects-btn):hover,
+body:not(.landing-page) .back-link:hover {
+    color: var(--hub-primary-dark);
+}
+
+body:not(.landing-page) .project-category,
+body:not(.landing-page) .proposal-category,
+body:not(.landing-page) .details-skills span,
+body:not(.landing-page) .skills span,
+body:not(.landing-page) .my-status,
+body:not(.landing-page) .badge.bg-primary-subtle {
+    color: #5b21b6 !important;
+    background: #f3edff !important;
+    border: 1px solid #e4d7ff !important;
+    border-radius: 999px;
+}
+
+body:not(.landing-page) .alert {
+    color: var(--hub-ink);
+    background: #fff;
+    border: 1px solid var(--hub-border);
+    border-radius: 12px;
+}
+
+body:not(.landing-page) .alert-info {
+    color: #1e40af;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+body:not(.landing-page) .alert-success {
+    color: #166534;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+body:not(.landing-page) .alert-warning {
+    color: #92400e;
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+body:not(.landing-page) .alert-danger {
+    color: #991b1b;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+/* Data and project detail layouts */
+body:not(.landing-page) .table {
+    --bs-table-color: var(--hub-ink);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--hub-border);
+    --bs-table-striped-bg: #f8fafc;
+    --bs-table-hover-bg: #eff6ff;
+}
+
+body:not(.landing-page) .table thead th {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+body:not(.landing-page) .project-footer,
+body:not(.landing-page) .proposal-details,
+body:not(.landing-page) .cover-letter,
+body:not(.landing-page) .info-row,
+body:not(.landing-page) .project-bottom,
+body:not(.landing-page) .client-project-summary,
+body:not(.landing-page) .my-project-info,
+body:not(.landing-page) .proposal-bottom {
+    border-color: var(--hub-border) !important;
+}
+
+body:not(.landing-page) .budget-box {
+    color: var(--hub-ink);
+    background: #eff6ff;
+}
+
+body:not(.landing-page) .budget-box h2 {
+    color: var(--hub-primary);
+}
+
+body:not(.landing-page) .project-meta,
+body:not(.landing-page) .project-footer small,
+body:not(.landing-page) .proposal-details small,
+body:not(.landing-page) .submitted-date,
+body:not(.landing-page) .project-date,
+body:not(.landing-page) .my-project-info small {
+    color: var(--hub-muted);
+}
+
+body:not(.landing-page) .project-footer strong,
+body:not(.landing-page) .proposal-details strong,
+body:not(.landing-page) .my-project-info strong,
+body:not(.landing-page) .info-row strong,
+body:not(.landing-page) .client-project-summary strong {
+    color: var(--hub-ink);
+}
+
+body:not(.landing-page) .status.pending {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+body:not(.landing-page) .status.accepted,
+body:not(.landing-page) .completed-status {
+    color: #166534;
+    background: #dcfce7;
+}
+
+body:not(.landing-page) .status.rejected {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+body:not(.landing-page) .empty-icon,
+body:not(.landing-page) .empty-project-icon,
+body:not(.landing-page) .empty-state-icon,
+body:not(.landing-page) .auth-icon {
+    color: var(--premium-purple);
+    background: var(--premium-soft-purple);
+}
+
+/* Client workspace intentionally pairs a light canvas with deep-purple cards. */
+body.client-dashboard-page {
+    color-scheme: light;
+    background: #f8fafc;
+}
+
+body.client-dashboard-page .client-stat-card,
+body.client-dashboard-page .client-project-card,
+body.client-dashboard-page .client-empty-state {
+    color: #f8fafc !important;
+    background: #2b1d3b !important;
+    border: 1px solid #49345f;
+    border-radius: 18px;
+    box-shadow: 0 14px 34px rgba(34, 20, 49, .15) !important;
+}
+
+body.client-dashboard-page .client-stat-card:hover,
+body.client-dashboard-page .client-project-card:hover,
+body.client-dashboard-page .client-empty-state:hover {
+    background: #332345 !important;
+    border-color: #6d5287;
+    box-shadow: 0 20px 42px rgba(34, 20, 49, .22) !important;
+    transform: translateY(-3px);
+}
+
+body.client-dashboard-page .client-stat-card p,
+body.client-dashboard-page .client-project-card p,
+body.client-dashboard-page .client-project-card small,
+body.client-dashboard-page .client-project-summary span,
+body.client-dashboard-page .client-empty-state p {
+    color: #d3c7e2 !important;
+}
+
+body.client-dashboard-page .client-stat-card h2,
+body.client-dashboard-page .client-project-card h1,
+body.client-dashboard-page .client-project-card h2,
+body.client-dashboard-page .client-project-card h3,
+body.client-dashboard-page .client-project-card h4,
+body.client-dashboard-page .client-project-card h5,
+body.client-dashboard-page .client-project-card h6,
+body.client-dashboard-page .client-project-summary strong,
+body.client-dashboard-page .client-empty-state h3,
+body.client-dashboard-page .client-empty-state h4 {
+    color: #f8fafc !important;
+}
+
+body.client-dashboard-page .client-project-summary {
+    border-color: #49345f !important;
+}
+
+body.client-dashboard-page .client-project-card .project-category {
+    color: #e7d8ff !important;
+    background: #3a2a4d !important;
+    border-color: #59436f !important;
+}
+
+body.client-dashboard-page .client-page-heading h1,
+body.client-dashboard-page main > .d-flex h2 {
+    color: var(--hub-ink);
+}
+
+/* Freelancer dashboard keeps its requested solid dark-purple cards. */
+body.freelancer-dashboard-page {
+    color-scheme: dark;
+    color: #f1f5f9;
+    background: #0b1120;
+}
+
+body.freelancer-dashboard-page .main-content {
+    color: #f1f5f9;
+    background: #0b1120;
+}
+
+body.freelancer-dashboard-page .sidebar {
+    background: #111827;
+    border-color: #263248;
+}
+
+body.freelancer-dashboard-page .sidebar .logo,
+body.freelancer-dashboard-page .profile-mini h6 {
+    color: #f8fafc;
+}
+
+body.freelancer-dashboard-page .sidebar-menu a,
+body.freelancer-dashboard-page .sidebar-bottom a,
+body.freelancer-dashboard-page .profile-mini small {
+    color: #cbd5e1;
+}
+
+body.freelancer-dashboard-page .sidebar-menu a:hover,
+body.freelancer-dashboard-page .sidebar-bottom a:hover,
+body.freelancer-dashboard-page .sidebar-menu a.active {
+    color: #fff;
+    background: rgba(124, 58, 237, .2);
+}
+
+body.freelancer-dashboard-page .topbar,
+body.freelancer-dashboard-page .project-bottom {
+    border-color: #303449;
+}
+
+body.freelancer-dashboard-page .topbar h1,
+body.freelancer-dashboard-page .section-heading h2 {
+    color: #f8fafc !important;
+}
+
+body.freelancer-dashboard-page .topbar small,
+body.freelancer-dashboard-page .section-heading p {
+    color: #aeb8ca !important;
+}
+
+body.freelancer-dashboard-page .welcome-section,
+body.freelancer-dashboard-page .stat-card,
+body.freelancer-dashboard-page .project-card,
+body.freelancer-dashboard-page .dashboard-empty {
+    color: #f8fafc !important;
+    background: #2b1d3b !important;
+    border: 1px solid #49345f;
+    border-radius: 18px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .2);
+}
+
+body.freelancer-dashboard-page .stat-card:hover,
+body.freelancer-dashboard-page .project-card:hover {
+    background: #332345 !important;
+    border-color: #6d5287;
+    box-shadow: 0 20px 42px rgba(0, 0, 0, .28);
+    transform: translateY(-3px);
+}
+
+body.freelancer-dashboard-page .welcome-label,
+body.freelancer-dashboard-page .welcome-text h2,
+body.freelancer-dashboard-page .stat-card h2,
+body.freelancer-dashboard-page .project-card h3,
+body.freelancer-dashboard-page .dashboard-empty h3,
+body.freelancer-dashboard-page .project-bottom strong {
+    color: #f8fafc !important;
+}
+
+body.freelancer-dashboard-page .welcome-text p,
+body.freelancer-dashboard-page .stat-card span,
+body.freelancer-dashboard-page .stat-card small,
+body.freelancer-dashboard-page .project-card p,
+body.freelancer-dashboard-page .project-bottom small,
+body.freelancer-dashboard-page .dashboard-empty p {
+    color: #d3c7e2 !important;
+}
+
+body.freelancer-dashboard-page .project-category,
+body.freelancer-dashboard-page .skills span,
+body.freelancer-dashboard-page .stat-icon.blue,
+body.freelancer-dashboard-page .stat-icon.purple,
+body.freelancer-dashboard-page .company-logo {
+    color: #e7d8ff !important;
+    background: #3a2a4d !important;
+    border-color: #59436f !important;
+}
+
+body.freelancer-dashboard-page .stat-icon.green {
+    color: #bbf7d0;
+    background: #164435;
+}
+
+body.freelancer-dashboard-page .stat-icon.orange {
+    color: #fed7aa;
+    background: #4a2d18;
+}
+
+body.freelancer-dashboard-page .section-heading a {
+    color: #c4b5fd !important;
+}
+
+body.freelancer-dashboard-page .section-heading a:hover {
+    color: #ede9fe !important;
+}
+
+body.freelancer-dashboard-page .stat-reviews-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    color: #c4b5fd !important;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.freelancer-dashboard-page .stat-reviews-link:hover {
+    color: #ede9fe !important;
+    text-decoration: underline;
+}
+
+body.freelancer-dashboard-page .icon-button {
+    color: #e2e8f0;
+    background: #1b2435;
+    border-color: #39445a;
+}
+
+body.freelancer-dashboard-page .primary-btn {
+    color: #fff !important;
+    background: var(--premium-purple) !important;
+}
+
+body.freelancer-dashboard-page .primary-btn:hover {
+    color: #fff !important;
+    background: #6d28d9 !important;
+}
+
+body.freelancer-dashboard-page .apply-btn {
+    color: #fff !important;
+    background: var(--hub-primary) !important;
+}
+
+body.freelancer-dashboard-page .apply-btn:hover {
+    color: #fff !important;
+    background: #1d4ed8 !important;
+}
+
+/* Responsive refinements */
+@media (max-width: 991.98px) {
+    body.landing-page .hero-image-wrapper {
+        margin-top: 28px;
+    }
+
+    .auth-image,
+    .auth-form-section {
+        width: 50%;
+    }
+
+    .proposal-card {
+        position: static !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .auth-image {
+        display: none;
+    }
+
+    .auth-form-section {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .auth-container {
+        display: block;
+        padding: 24px;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .auth-image {
+        display: none;
+    }
+
+    .auth-form-section {
+        width: 100%;
+        min-height: calc(100vh - 48px);
+        padding: 0;
+    }
+
+    .auth-form {
+        max-width: 560px;
+        padding: clamp(24px, 6vw, 42px);
+        background: #fff;
+        border: 1px solid var(--hub-border);
+        border-radius: 20px;
+        box-shadow: var(--premium-shadow);
+    }
+
+    .auth-form .mobile-logo {
+        display: block;
+        margin-bottom: 26px;
+    }
+
+    .auth-form .mobile-logo .logo {
+        color: var(--premium-navy);
+    }
+
+    .auth-form .mobile-logo .logo span,
+    .auth-form .mobile-logo .logo i {
+        color: var(--hub-primary);
+    }
+
+    .proposal-item-top,
+    .proposal-bottom,
+    .my-project-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .proposal-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .my-project-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-footer {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .client-navbar .container {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 680px) {
+    body.freelancer-dashboard-page .dashboard-container {
+        display: block;
+    }
+
+    body.freelancer-dashboard-page .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 14px 16px;
+    }
+
+    body.freelancer-dashboard-page .sidebar .logo {
+        padding: 0 4px 12px;
+        font-size: 18px;
+        text-align: left;
+    }
+
+    body.freelancer-dashboard-page .profile-mini {
+        display: none;
+    }
+
+    body.freelancer-dashboard-page .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    body.freelancer-dashboard-page .sidebar-menu a,
+    body.freelancer-dashboard-page .sidebar-bottom a {
+        justify-content: flex-start;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    body.freelancer-dashboard-page .sidebar-menu a i,
+    body.freelancer-dashboard-page .sidebar-bottom a i {
+        font-size: 15px;
+    }
+
+    body.freelancer-dashboard-page .sidebar-bottom {
+        margin-top: 6px;
+    }
+
+    body.freelancer-dashboard-page .main-content {
+        width: 100%;
+        margin: 0;
+        padding: 18px 14px 30px;
+    }
+
+    body.freelancer-dashboard-page .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.landing-page .navbar-custom {
+        padding-inline: 8px;
+    }
+
+    body.landing-page .navbar-custom .container {
+        align-items: center;
+        gap: 8px;
+    }
+
+    body.landing-page .logo {
+        font-size: 1.08rem;
+    }
+
+    body.landing-page .nav-buttons {
+        gap: 2px;
+    }
+
+    body.landing-page .btn-login {
+        padding: 8px;
+    }
+
+    body.landing-page .btn-primary-custom {
+        padding: 9px 11px;
+        font-size: .82rem;
+    }
+
+    body.landing-page .hero-section {
+        padding-block: 56px;
+    }
+
+    body.landing-page .hero-buttons {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    body.landing-page .hero-image-wrapper {
+        padding: 10px;
+    }
+
+    body.landing-page .hero-image {
+        height: 300px;
+    }
+
+    body.landing-page .floating-card {
+        padding: 10px;
+    }
+
+    body.landing-page .project-card-float {
+        right: 0;
+        top: 24px;
+    }
+
+    body.landing-page .earnings-card {
+        left: 0;
+        bottom: 30px;
+    }
+
+    body.landing-page .trust-text {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    body.landing-page .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    body:not(.landing-page) .container {
+        --bs-gutter-x: 1.25rem;
+    }
+
+    body:not(.landing-page) .row {
+        --bs-gutter-x: 1.25rem;
+    }
+
+    .project-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .project-footer .view-project-btn {
+        margin-left: 0;
+    }
+
+    .proposal-details,
+    .my-project-info {
+        grid-template-columns: 1fr;
+    }
+
+    body.freelancer-dashboard-page .topbar {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    body.freelancer-dashboard-page .topbar h1 {
+        font-size: 1.35rem;
+    }
+
+    body.freelancer-dashboard-page .topbar-right {
+        gap: 8px;
+    }
+
+    body.freelancer-dashboard-page .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.freelancer-dashboard-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body.projects-page .navbar {
+        padding: 12px 16px !important;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body.projects-page .navbar .ms-auto {
+        width: 100%;
+        margin-left: 0 !important;
+        justify-content: space-between;
+        gap: 6px !important;
+        flex-wrap: wrap;
+    }
+
+    body.post-project-page .navbar {
+        padding: 12px 16px !important;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
